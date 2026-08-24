@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Segurança Digital para Idosos</title>
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE ESTILO E TEMA (Acessibilidade e Alto Contraste)
+       ========================================================================== */
+    :root {
+      --cor-fundo: #f4f6f9;
+      --cor-cartao: #ffffff;
+      --cor-principal: #1a56db;
+      --cor-principal-foco: #1e40af;
+      --cor-texto: #1e293b;
+      --cor-texto-suave: #475569;
+      --cor-alerta: #991b1b;
+      --cor-alerta-fundo: #fef2f2;
+      --cor-sucesso: #166534;
+      --cor-sucesso-fundo: #f0fdf4;
+      --cor-borda: #cbd5e1;
+      --escala-fonte: 1;
+      --contorno-foco: 4px solid #f59e0b;
+    }
+
+    /* Modo Alto Contraste */
+    body.alto-contraste {
+      --cor-fundo: #000000;
+      --cor-cartao: #121212;
+      --cor-principal: #ffff00;
+      --cor-principal-foco: #e6e600;
+      --cor-texto: #ffffff;
+      --cor-texto-suave: #e2e8f0;
+      --cor-alerta: #ff6b6b;
+      --cor-alerta-fundo: #330000;
+      --cor-sucesso: #51cf66;
+      --cor-sucesso-fundo: #003300;
+      --cor-borda: #ffffff;
+      --contorno-foco: 4px solid #00ffff;
+    }
+
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: calc(1.25rem * var(--escala-fonte));
+      line-height: 1.6;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      padding-bottom: 60px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Foco bem visível para acessibilidade via teclado */
+    :focus {
+      outline: var(--contorno-foco) !important;
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       BARRA DE ACESSIBILIDADE FIXA
+       ========================================================================== */
+    .barra-acessibilidade {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .barra-acessibilidade span {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .grupo-botoes-acessibilidade {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .botao-acessibilidade {
+      background-color: #334155;
+      color: #ffffff;
+      border: 2px solid #64748b;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 48px; /* Tamanho mínimo de toque */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .botao-acessibilidade:hover {
+      background-color: #475569;
+    }
+
+    body.alto-contraste .botao-acessibilidade {
+      background-color: #000;
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO
+       ========================================================================== */
+    header {
+      background-color: var(--cor-principal);
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    body.alto-contraste header {
+      color: #000000;
+      border-bottom: 4px solid #ffffff;
+    }
+
+    header h1 {
+      font-size: calc(2.2rem * var(--escala-fonte));
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: calc(1.3rem * var(--escala-fonte));
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       ESTRUTURA PRINCIPAL E CARTÕES
+       ========================================================================== */
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .titulo-secao {
+      font-size: calc(1.8rem * var(--escala-fonte));
+      margin-bottom: 20px;
+      border-bottom: 4px solid var(--cor-principal);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grade-conteudo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .cartao {
+      background-color: var(--cor-cartao);
+      border: 3px solid var(--cor-borda);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .icone-cartao {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .cartao h3 {
+      font-size: calc(1.4rem * var(--escala-fonte));
+      margin-bottom: 12px;
+      color: var(--cor-principal);
+    }
+
+    body.alto-contraste .cartao h3 {
+      color: var(--cor-principal);
+    }
+
+    .cartao p {
+      color: var(--cor-texto);
+      margin-bottom: 20px;
+    }
+
+    .botao-ouvir {
+      background-color: var(--cor-principal);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      font-size: calc(1rem * var(--escala-fonte));
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      min-height: 50px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    body.alto-contraste .botao-ouvir {
+      color: #000000;
+    }
+
+    .botao-ouvir:hover {
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       SEÇÃO DE SIMULAÇÃO (TESTE PRÁTICO DA VERDADE)
+       ========================================================================== */
+    .secao-simulador {
+      background-color: var(--cor-cartao);
+      border: 3px solid var(--cor-borda);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .pergunta-simulador {
+      font-size: calc(1.3rem * var(--escala-fonte));
+      font-weight: bold;
+      margin-bottom: 20px;
+      background-color: var(--cor-fundo);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 6px solid var(--cor-principal);
+    }
+
+    .opcoes-simulador {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .botao-opcao {
+      padding: 15px 20px;
+      font-size: calc(1.2rem * var(--escala-fonte));
+      font-weight: bold;
+      border: 3px solid var(--cor-borda);
+      border-radius: 12px;
+      background-color: var(--cor-cartao);
+      color: var(--cor-texto);
+      cursor: pointer;
+      text-align: left;
+      min-height: 60px;
+      transition: background-color 0.2s;
+    }
+
+    .botao-opcao:hover {
+      border-color: var(--cor-principal);
+    }
+
+    .resposta-simulador {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: calc(1.2rem * var(--escala-fonte));
+      font-weight: bold;
+      display: none;
+    }
+
+    .resposta-simulador.alerta {
+      background-color: var(--cor-alerta-fundo);
+      color: var(--cor-alerta);
+      border: 2px solid var(--cor-alerta);
+      display: block;
+    }
+
+    .resposta-simulador.sucesso {
+      background-color: var(--cor-sucesso-fundo);
+      color: var(--cor-sucesso);
+      border: 2px solid var(--cor-sucesso);
+      display: block;
+    }
+
+    /* ==========================================================================
+       NÚMEROS DE EMERGÊNCIA / SOCORRO
+       ========================================================================== */
+    .caixa-emergencia {
+      background-color: var(--cor-alerta-fundo);
+      border: 3px solid var(--cor-alerta);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 40px;
+    }
+
+    .caixa-emergencia h2 {
+      color: var(--cor-alerta);
+      font-size: calc(1.6rem * var(--escala-fonte));
+      margin-bottom: 15px;
+    }
+
+    .lista-emergencia {
+      list-style: none;
+    }
+
+    .lista-emergencia li {
+      font-size: calc(1.2rem * var(--escala-fonte));
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       RODAPÉ
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: calc(1rem * var(--escala-fonte));
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      .barra-acessibilidade {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .grupo-botoes-acessibilidade {
+        justify-content: space-between;
+      }
+      .opcoes-simulador {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE ACESSIBILIDADE -->
+  <div class="barra-acessibilidade" aria-label="Ferramentas de Acessibilidade">
+    <span>Controles de Leitura:</span>
+    <div class="grupo-botoes-acessibilidade">
+      <button class="botao-acessibilidade" onclick="ajustarTamanhoFonte(0.1)" title="Aumentar o tamanho do texto">A+ Aumentar Texto</button>
+      <button class="botao-acessibilidade" onclick="ajustarTamanhoFonte(-0.1)" title="Diminuir o tamanho do texto">A- Diminuir Texto</button>
+      <button class="botao-acessibilidade" onclick="alternarContraste()" title="Alternar modo de alto contraste"> Alto Contraste</button>
+      <button class="botao-acessibilidade" id="btnVoz" title="Ler todo o conteúdo principal da página"> Ler Todo o Conteúdo</button>
+      <button class="botao-acessibilidade" onclick="pararAudio()" title="Parar a leitura de áudio em voz alta"> Parar Áudio</button>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO DA PÁGINA -->
+  <header>
+    <h1> Proteção Digital Senior</h1>
+    <p>Aprenda a usar a internet e o seu celular de forma simples, prática e segura.</p>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo-principal">
+
+    <!-- SEÇÃO DE DICAS DE SEGURANÇA -->
+    <h2 class="titulo-secao"> Principais Cuidados no Celular</h2>
+
+    <div class="grade-conteudo">
+
+      <!-- CARTÃO 1 -->
+      <article class="cartao">
+        <div>
+          <div class="icone-
+cartao" aria-hidden="true"></div>
+          <h3>Golpe do WhatsApp</h3>
+          <p>
+            Se algum familiar ou amigo mandar mensagem pedindo dinheiro urgente porque "trocou de número", <strong>pare e não envie!</strong> Ligue para a pessoa pelo número antigo para confirmar.
+          </p>
+        </div>
+        <button class="botao-ouvir" onclick="falarTexto('Golpe do WhatsApp. Se algum familiar ou amigo mandar mensagem pedindo dinheiro urgente porque trocou de número, pare e não envie! Ligue para a pessoa pelo número antigo para confirmar.')">
+           Ouvir esta dica
+        </button>
+      </article>
+
+      <!-- CARTÃO 2 -->
+      <article class="cartao">
+        <div>
+          <div class="icone-cartao" aria-hidden="true"></div>
+          <h3>Cuidados com o PIX</h3>
+          <p>
+            Nunca faça transferências ou PIX sob pressão. O banco <strong>nunca liga</strong> pedindo para você fazer um PIX para "cancelar uma compra suspeita".
+          </p>
+        </div>
+        <button class="botao-ouvir" onclick="falarTexto('Cuidados com o PIX. Nunca faça transferências sob pressão. O banco nunca liga pedindo para você fazer um PIX para cancelar uma compra.')">
+           Ouvir esta dica
+        </button>
+      </article>
+
+      <!-- CARTÃO 3 -->
+      <article class="cartao">
+        <div>
+          <div class="icone-cartao" aria-hidden="true"></div>
+          <h3>Ligações Falsas do Banco</h3>
+          <p>
+            Se ligarem dizendo ser do seu banco pedindo sua senha ou cartão, <strong>desligue imediatamente</strong>. Ligue você mesmo para o número atrás do seu cartão.
+          </p>
+        </div>
+        <button class="botao-ouvir" onclick="falarTexto('Ligações Falsas do Banco. Se ligarem dizendo ser do seu banco pedindo sua senha, desligue imediatamente. Ligue você para o número do seu cartão.')">
+           Ouvir esta dica
+        </button>
+      </article>
+
+      <!-- CARTÃO 4 -->
+      <article class="cartao">
+        <div>
+          <div class="icone-cartao" aria-hidden="true"></div>
+          <h3>Senhas Seguras</h3>
+          <p>
+            Não anote senhas em papéis colados no celular ou na carteira. Nunca passe suas senhas secretas para vizinhos, entregadores ou estranhos.
+          </p>
+        </div>
+        <button class="botao-ouvir" onclick="falarTexto('Senhas Seguras. Não anote senhas em papéis no celular. Nunca passe suas senhas para estranhos.')">
+           Ouvir esta dica
+        </button>
+      </article>
+
+    </div>
+
+    <!-- SEÇÃO INTERATIVA: SIMULADOR DE SEGURANÇA -->
+    <section class="secao-simulador">
+      <h2 class="titulo-secao"> Teste Rápido: É Golpe ou Seguro?</h2>
+      <p style="margin-bottom: 20px;">Clique na opção que você acha correta para o exemplo abaixo:</p>
+
+      <div class="pergunta-simulador" id="pergunta-simulador">
+        "Você recebe uma mensagem de um número desconhecido dizendo: 'Olá vovô, troquei de número. Salva aí. Preciso de R$ 500 para pagar uma conta urgente hoje.'"
+      </div>
+
+      <div class="opcoes-simulador">
+        <button class="botao-opcao" onclick="verificarResposta(true)">
+           <strong>É GOLPE!</strong> Vou ignorar ou ligar no número antigo para checar.
+        </button>
+        <button class="botao-opcao" onclick="verificarResposta(false)">
+           <strong>É SEGURO.</strong> Vou mandar o dinheiro rápido para ajudar.
+        </button>
+      </div>
+
+      <div id="resposta-simulador" class="resposta-simulador" role="alert"></div>
+    </section>
+
+    <!-- RECOMENDAÇÕES DE EMERGÊNCIA -->
+    <section class="caixa-emergencia">
+      <h2> Foi vítima de um golpe ou está com dúvidas?</h2>
+      <ul class="lista-emergencia">
+        <li> <strong>Ligue para o seu Banco:</strong> Use sempre o número impresso no verso do seu cartão magnético.</li>
+        <li> <strong>Polícia Militar (190):</strong> Em caso de ameaça ou emergência.</li>
+        <li> <strong>Delegacia do Idoso:</strong> Procure a delegacia mais próxima para registrar um Boletim de Ocorrência.</li>
+        <li> <strong>Pedir Ajuda:</strong> Sempre consulte um parente de confiança (filho, neto) antes de fazer qualquer transação financeira no celular.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>Aplicativo de Acessibilidade e Segurança Digital para Idosos - Desenvolvido para facilitar a sua navegação com proteção.</p>
+  </footer>
+
+  <!-- SCRIPT EMBUTIDO PARA ACESSIBILIDADE E INTERATIVIDADE -->
+  <script>
+    // Variável para controle do tamanho do texto
+    let escalaFonte = 1;
+
+    // Variável para controle do estado do leitor de tela do <main>
+    let lendo = false;
+
+    // Ajusta o tamanho da fonte
+    function ajustarTamanhoFonte(variacao) {
+      escalaFonte += variacao;
+      if (escalaFonte < 0.8) escalaFonte = 0.8;
+      if (escalaFonte > 1.6) escalaFonte = 1.6;
+      document.documentElement.style.setProperty('--escala-fonte', escalaFonte);
+    }
+
+    // Alterna o contraste da tela
+    function alternarContraste() {
+      document.body.classList.toggle('alto-contraste');
+    }
+
+    // Leitor de Voz para trechos curtos ou dicas
+    function falarTexto(texto) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        lendo = false;
+
+        const fonacao = new SpeechSynthesisUtterance(texto);
+        fonacao.lang = 'pt-BR';
+        fonacao.rate = 0.9;
+        window.speechSynthesis.speak(fonacao);
+      } else {
+        alert('O seu navegador não suporta a leitura em áudio.');
+      }
+    }
+
+    // Finaliza a leitura completa
+    function finalizarLeitura() {
+      lendo = false;
+    }
+
+    // Parar qualquer leitura de áudio em andamento
+    function pararAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        lendo = false;
+      }
+    }
+
+    // Leitura completa da tag <main> com controle de Play/Pausa
+    const btnLeitura = document.getElementById("btnVoz");
+    btnLeitura.addEventListener("click", lerEmVozAlta);
+
+    function lerEmVozAlta() {
+      if (!('speechSynthesis' in window)) {
+        alert('O seu navegador não suporta a leitura em áudio.');
+        return;
+      }
+
+      if (lendo === true) {
+        if (speechSynthesis.paused === true) {
+          speechSynthesis.resume();
+        } else {
+          speechSynthesis.pause();
+        }
+        return;
+      }
+
+      let conteudo = document.querySelector("main");
+      let texto = conteudo.innerText;
+
+      let fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      fala.rate = 0.9;
+      fala.onend = finalizarLeitura;
+
+      speechSynthesis.cancel();
+      speechSynthesis.speak(fala);
+
+      lendo = true;
+    }
+
+    // Resposta do Teste de Segurança
+    function verificarResposta(ehCorreto) {
+      const elementoResposta = document.getElementById('resposta-simulador');
+      
+      if (ehCorreto) {
+        elementoResposta.className = 'resposta-simulador sucesso';
+        elementoResposta.innerHTML = ' Parabéns! Você acertou! <br>Nunca transfira dinheiro sem confirmar por ligação ou pessoalmente com seu familiar pelo número antigo.';
+        falarTexto('Parabéns! Você acertou! Nunca transfira dinheiro sem confirmar por ligação ou pessoalmente.');
+      } else {
+        elementoResposta.className = 'resposta-simulador alerta';
+        elementoResposta.innerHTML = ' Cuidado! Isso é um golpe muito comum. <br>Criminosos se passam por parentes para pedir dinheiro. Sempre desconfie!';
+        falarTexto('Cuidado! Isso é um golpe muito comum. Criminosos se passam por parentes para pedir dinheiro. Sempre desconfie!');
+      }
+    }
+  </script>
+</body>
+</html>
